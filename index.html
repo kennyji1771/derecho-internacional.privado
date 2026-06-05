@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mapa Mental - Misión Ribas</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Roboto,sans-serif;background:#f0f4fa;padding:20px;}
+.app{max-width:1300px;margin:auto;background:white;border-radius:28px;box-shadow:0 10px 25px rgba(0,0,0,0.1);overflow:hidden;}
+.toolbar{background:#1e2f4f;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;}
+.toolbar button{background:#ffcd3c;border:none;padding:6px 14px;border-radius:30px;font-weight:bold;cursor:pointer;}
+.mapa{padding:20px;max-height:600px;overflow-y:auto;background:white;}
+.card{background:white;border-left:5px solid;border-radius:20px;padding:10px 16px;margin-bottom:12px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.1);}
+.card:hover{background:#f5f7fb;transform:translateX(3px);}
+.level-0{border-left-color:#e67e22;background:#fff6ea;}
+.level-1{border-left-color:#3b82f6;}
+.level-2{border-left-color:#10b981;}
+.level-3{border-left-color:#8b5cf6;}
+.title{font-weight:600;display:flex;justify-content:space-between;}
+.children{margin-left:25px;padding-left:15px;border-left:2px dashed #bbb;margin-top:8px;}
+.collapsed{display:none;}
+.icon{font-size:1.1rem;opacity:0.6;margin-left:10px;}
+footer{background:#eef2f8;text-align:center;padding:10px;font-size:12px;}
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="toolbar">
+        <div style="color:white;font-weight:bold;">🧠 Mapa Mental - Misión Ribas</div>
+        <div>
+            <button id="expandirTodo">🔽 Expandir todo</button>
+            <button id="colapsarTodo">🔼 Colapsar todo</button>
+        </div>
+    </div>
+    <div class="mapa" id="mapa"></div>
+    <footer>Haz clic en las tarjetas para expandir/colapsar | Inicia todo colapsado</footer>
+</div>
+<script>
+    const textoOriginal = "# DERECHO INTERNACIONAL PRIVADO (DIPr)\n\n## 1. DATOS ACADÉMICOS DE REFERENCIA\n### 1.1. Institución\n#### 1.1.1. Universidad Bolivariana de Venezuela\n### 1.2. Programa\n#### 1.2.1. PFG. Estudios Jurídicos\n### 1.3. Ubicación\n#### 1.3.1. Barquisimeto, Estado Lara\n### 1.4. Unidad Curricular\n#### 1.4.1. Relaciones Sociales en el Ámbito Internacional\n### 1.5. Docente\n#### 1.5.1. Prof. Dr. Víctor Alí Díaz Valera\n### 1.6. Tema\n#### 1.6.1. Tema 1 – El Derecho Internacional Privado\n\n## 2. DEFINICIÓN Y CONCEPTO FUNDAMENTAL\n### 2.1. Definición general\n#### 2.1.1. El Derecho Internacional Privado (DIPr) es el conjunto de normas que regulan las relaciones privadas de ciudadanos nacionales de distintos Estados.\n#### 2.1.2. Indica qué tribunales son competentes para solucionar el conflicto y qué derecho deben aplicar.\n### 2.2. Origen y necesidad\n#### 2.2.1. Nace de la necesidad de armonizar soluciones en un mundo globalizado.\n#### 2.2.2. Existe una pluralidad de ordenamientos jurídicos diferenciados que dan lugar a relaciones y situaciones jurídicas vinculadas a más de un Estado.\n\n## 3. SUPUESTOS PARA LA APLICACIÓN DEL DIPr\n### 3.1. Internacionalidad\n#### 3.1.1. Las personas involucradas en la controversia deben ser de distinta nacionalidad.\n##### 3.1.1.1. Si todas las personas son del mismo Estado, se aplicará el derecho civil interno, no el DIPr.\n### 3.2. Carácter privado de la relación\n#### 3.2.1. El DIPr solo se aplica a relaciones pertenecientes al derecho privado.\n##### 3.2.1.1. Relaciones entre particulares en sentido estricto: personas físicas y jurídicas.\n##### 3.2.1.2. Ausencia de interés público en la relación.\n\n## 4. CONTENIDO DEL DERECHO INTERNACIONAL PRIVADO (TRES ÁMBITOS)\n### 4.1. Competencia judicial internacional\n#### 4.1.1. Función: Comprobar que el juez o tribunal que va a solucionar un conflicto privado internacional cuente con competencia para conocer del pleito.\n#### 4.1.2. Establece reglas para determinar qué tribunales, y de qué Estado, son competentes.\n### 4.2. Derecho aplicable\n#### 4.2.1. Se refiere a cuál es la ley aplicable a la controversia planteada.\n#### 4.2.2. Establece reglas para determinar qué derecho (de qué Estado) hay que aplicar.\n#### 4.2.3. Como solución, puede aplicarse el ordenamiento jurídico nacional o el de otro país.\n### 4.3. Reconocimiento y ejecución de decisiones extranjeras\n#### 4.3.1. Determina qué efectos pueden atribuirse a una decisión judicial o extrajudicial proveniente de un Estado extranjero.\n#### 4.3.2. Regula la cooperación procesal internacional.\n\n## 5. CARACTERÍSTICAS DEL DERECHO INTERNACIONAL PRIVADO\n### 5.1. Es un derecho privado\n#### 5.1.1. Regula relaciones privadas donde no existe interés público.\n### 5.2. Destinatarios diversos\n#### 5.2.1. Pueden ser personas físicas o jurídicas.\n#### 5.2.2. También pueden ser administraciones públicas, siempre que actúen con carácter privado (como una parte más).\n### 5.3. Marco normativo para relaciones cotidianas\n#### 5.3.1. Introduce un marco normativo a las relaciones privadas que se producen en la vida cotidiana entre nacionales y extranjeros.\n### 5.4. Seguridad jurídica\n#### 5.4.1. Función principal: delimitar un marco de seguridad jurídica para que las personas conozcan:\n##### 5.4.1.1. Qué derecho (de qué Estado) se les aplica.\n##### 5.4.1.2. A qué tribunales deben acudir.\n### 5.5. Finalidad justa y adecuada\n#### 5.5.1. Aportar una respuesta adecuada y justa a los problemas derivados de la pluralidad de ordenamientos jurídicos independientes vinculados a una misma relación o situación jurídica.\n### 5.6. Fuentes principales\n#### 5.6.1. Convenios internacionales.\n#### 5.6.2. Reglamentos, directivas y convenios comunitarios.\n#### 5.6.3. Ley interna de los Estados.\n#### 5.6.4. Derecho transnacional.\n\n## 6. OBJETO DEL DERECHO INTERNACIONAL PRIVADO\n### 6.1. Definición del objeto\n#### 6.1.1. Regular las relaciones jurídico-privadas (civil, comercial, laboral) entre personas físicas o jurídicas que involucran un elemento extranjero.\n### 6.2. Alcances concretos\n#### 6.2.1. Determinar la ley aplicable.\n#### 6.2.2. Determinar la jurisdicción competente.\n#### 6.2.3. Solucionar conflictos transfronterizos.\n#### 6.2.4. Garantizar derechos y la cooperación procesal.\n\n## 7. NATURALEZA JURÍDICA DEL DIPr\n### 7.1. Fundamento de su naturaleza\n#### 7.1.1. El DIPr encuentra su objeto o campo de estudio en los conflictos de intereses o incertidumbres jurídicas que nacen de relaciones jurídicas entre particulares de diferente nacionalidad.\n### 7.2. Enfrentamiento de legislaciones y jurisdicciones\n#### 7.2.1. Lo esencial es que las partes no pertenecen a una sola nacionalidad.\n#### 7.2.2. Nos encontramos ante el enfrentamiento de dos legislaciones y dos jurisdicciones distintas.\n### 7.3. Función dirimente\n#### 7.3.1. Desde su aparición, el DIPr tiene como función ejercer una jurisdicción diferente a las otras, como si fuera una jurisdicción dirimente (que dirime o resuelve el conflicto entre dos ordenamientos).\n\n## 8. FUENTES DEL DERECHO INTERNACIONAL PRIVADO\n### 8.1. Concepto general de fuentes\n#### 8.1.1. Instrumentos, normas y mecanismos de los que emana el conjunto jurídico que regula las relaciones entre particulares con elementos extranjeros.\n### 8.2. Clasificación principal\n#### 8.2.1. Fuentes nacionales (internas)\n#### 8.2.2. Fuentes internacionales\n\n### 8.3. Fuentes nacionales (internas)\n#### 8.3.1. Ley nacional\n##### 8.3.1.1. La legislación interna de cada Estado es la fuente principal.\n##### 8.3.1.2. Incluye códigos civiles y normas especiales de Derecho Internacional Privado.\n#### 8.3.2. Jurisprudencia\n##### 8.3.2.1. Criterios sentados por los tribunales nacionales al resolver conflictos con elementos extranjeros.\n#### 8.3.3. Costumbre nacional\n##### 8.3.3.1. Usos locales aceptados como obligatorios.\n#### 8.3.4. Doctrina\n##### 8.3.4.1. Estudios de juristas que interpretan y proponen soluciones.\n\n### 8.4. Fuentes internacionales\n#### 8.4.1. Tratados y convenciones internacionales\n##### 8.4.1.1. Acuerdos entre Estados para unificar normas.\n##### 8.4.1.2. Ejemplo emblemático: Convenciones de La Haya.\n#### 8.4.2. Costumbre internacional\n##### 8.4.2.1. Prácticas generales aceptadas por los Estados como obligatorias.\n#### 8.4.3. Jurisprudencia internacional\n##### 8.4.3.1. Decisiones de tribunales internacionales (ej. Corte Internacional de Justicia, tribunales arbitrales).\n\n### 8.5. Otras fuentes y principios complementarios\n#### 8.5.1. Principios generales del derecho\n##### 8.5.1.1. Reglas fundamentales aceptadas internacionalmente.\n##### 8.5.1.2. Ejemplos:\n###### 8.5.1.2.1. Lex loci rei sitae: ley del lugar de la situación de los bienes.\n###### 8.5.1.2.2. Locus regit actum: el lugar rige el acto (la forma del acto jurídico se rige por la ley del lugar donde se celebra).\n#### 8.5.2. Autonomía de la voluntad\n##### 8.5.2.1. Facultad de las partes para elegir la ley aplicable a su relación (dentro de ciertos límites).\n#### 8.5.3. Lex mercatoria\n##### 8.5.3.1. Usos y costumbres del comercio internacional, no codificados pero aceptados por los operadores económicos.\n\n## 9. CUADRO COMPARATIVO: DIPr vs. DERECHO INTERNACIONAL PÚBLICO\n### 9.1. Característica: Sujetos\n#### 9.1.1. Derecho Internacional Público: Estados y Organismos Internacionales.\n#### 9.1.2. Derecho Internacional Privado: Particulares (personas físicas y jurídicas, empresas).\n### 9.2. Característica: Interés tutelado\n#### 9.2.1. Derecho Internacional Público: Interés público / colectivo.\n#### 9.2.2. Derecho Internacional Privado: Interés particular / privado.\n### 9.3. Característica: Fuente principal\n#### 9.3.1. Derecho Internacional Público: Tratados y costumbre internacional.\n#### 9.3.2. Derecho Internacional Privado: Leyes nacionales y tratados (con énfasis en el derecho interno de cada Estado).\n\n## 10. CONCLUSIÓN PEDAGÓGICA\n### 10.1. Síntesis integradora\n#### 10.1.1. El Derecho Internacional Privado es una disciplina autónoma que resuelve conflictos de leyes y jurisdicciones en relaciones privadas con elemento extranjero.\n### 10.2. Relevancia práctica\n#### 10.2.1. En un mundo globalizado, el DIPr permite la movilidad de personas, bienes y servicios sin incertidumbre jurídica.\n#### 10.2.2. Garantiza que un contrato internacional, un matrimonio mixto o una herencia transfronteriza tengan una solución previsible y justa.\n### 10.3. Frase de cierre\n> “El Derecho Internacional Privado no crea normas sustantivas, sino que indica cuál ordenamiento nacional debe aplicarse, actuando como un `juez de conflictos' entre sistemas jurídicos.”\n\n**Fin del documento**";
+    function parsear(texto){
+        const lineas=texto.split(/\r?\n/);
+        const nodos=[]; let pila=[]; let id=1;
+        for(let linea of lineas){
+            linea=linea.trim(); if(!linea)continue;
+            let nivel=-1, etiqueta=linea;
+            if(linea.startsWith("# ")){nivel=0; etiqueta=linea.slice(2).trim();}
+            else if(linea.startsWith("## ")){nivel=1; etiqueta=linea.slice(3).trim();}
+            else if(linea.startsWith("### ")){nivel=2; etiqueta=linea.slice(4).trim();}
+            else if(linea.startsWith("#### ")){nivel=3; etiqueta=linea.slice(5).trim();}
+            else if(linea.startsWith("##### ")){nivel=4; etiqueta=linea.slice(6).trim();}
+            else if(linea.startsWith("- ")||linea.startsWith("* ")){nivel=pila.length?pila[pila.length-1].nivel+1:1; etiqueta=linea.slice(2).trim();}
+            else{nivel=pila.length?pila[pila.length-1].nivel+1:1; etiqueta=linea;}
+            while(pila.length&&pila[pila.length-1].nivel>=nivel) pila.pop();
+            const padreId=pila.length?pila[pila.length-1].id:null;
+            const nuevoId=id++;
+            nodos.push({id:nuevoId, etiqueta, nivel, padreId});
+            pila.push({id:nuevoId, nivel});
+        }
+        const hijosMap=new Map(); nodos.forEach(n=>hijosMap.set(n.id,[]));
+        nodos.forEach(n=>{if(n.padreId) hijosMap.get(n.padreId).push(n.id);});
+        const raices=nodos.filter(n=>n.padreId===null);
+        return {nodos, hijosMap, raices};
+    }
+    function renderizar(raices, nodosMap, hijosMap){
+        const contenedor=document.getElementById('mapa');
+        if(!raices.length){contenedor.innerHTML='<div style="padding:20px;">No se encontró jerarquía</div>'; return;}
+        const build=(idNodo)=>{
+            const nodo=nodosMap.get(idNodo); if(!nodo) return null;
+            const hijos=hijosMap.get(idNodo)||[];
+            const card=document.createElement('div');
+            card.className='card level-'+Math.min(nodo.nivel,7);
+            const tituloDiv=document.createElement('div');
+            tituloDiv.className='title';
+            const span=document.createElement('span');
+            span.textContent=nodo.etiqueta;
+            tituloDiv.appendChild(span);
+            let icono=null;
+            if(hijos.length){
+                icono=document.createElement('span');
+                icono.className='icon';
+                icono.textContent='▶';
+                tituloDiv.appendChild(icono);
+            }
+            card.appendChild(tituloDiv);
+            let childDiv=null;
+            if(hijos.length){
+                childDiv=document.createElement('div');
+                childDiv.className='children collapsed';
+                for(let h of hijos){
+                    const sub=build(h);
+                    if(sub) childDiv.appendChild(sub);
+                }
+                card.appendChild(childDiv);
+                card.addEventListener('click',(e)=>{
+                    e.stopPropagation();
+                    if(childDiv.classList.contains('collapsed')){
+                        childDiv.classList.remove('collapsed');
+                        if(icono) icono.textContent='▼';
+                    }else{
+                        childDiv.classList.add('collapsed');
+                        if(icono) icono.textContent='▶';
+                    }
+                });
+            }
+            return card;
+        };
+        const rootDiv=document.createElement('div');
+        for(let r of raices){
+            const rc=build(r.id);
+            if(rc) rootDiv.appendChild(rc);
+        }
+        contenedor.innerHTML=''; contenedor.appendChild(rootDiv);
+    }
+    const {nodos, hijosMap, raices}=parsear(textoOriginal);
+    const nodosMap=new Map(); nodos.forEach(n=>nodosMap.set(n.id,n));
+    renderizar(raices, nodosMap, hijosMap);
+    document.getElementById('expandirTodo').addEventListener('click',()=>{
+        document.querySelectorAll('.children').forEach(c=>c.classList.remove('collapsed'));
+        document.querySelectorAll('.icon').forEach(i=>i.textContent='▼');
+    });
+    document.getElementById('colapsarTodo').addEventListener('click',()=>{
+        document.querySelectorAll('.children').forEach(c=>c.classList.add('collapsed'));
+        document.querySelectorAll('.icon').forEach(i=>i.textContent='▶');
+    });
+</script>
+</body>
+</html>
